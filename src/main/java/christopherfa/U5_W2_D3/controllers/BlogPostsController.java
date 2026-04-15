@@ -3,6 +3,7 @@ package christopherfa.U5_W2_D3.controllers;
 import christopherfa.U5_W2_D3.entities.BlogPost;
 import christopherfa.U5_W2_D3.payloads.NewBlogPostPayload;
 import christopherfa.U5_W2_D3.services.BlogPostsService;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,8 +19,12 @@ public class BlogPostsController {
     }
 
     @GetMapping
-    public List<BlogPost> findAll() {
-        return this.blogPostsService.findAll();
+    public Page<BlogPost> findAll(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "id") String sortBy
+    ) {
+        return this.blogPostsService.findAll(page, size, sortBy);
     }
 
     @PostMapping
