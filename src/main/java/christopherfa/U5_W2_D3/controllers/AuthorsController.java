@@ -3,7 +3,10 @@ package christopherfa.U5_W2_D3.controllers;
 import christopherfa.U5_W2_D3.entities.Author;
 import christopherfa.U5_W2_D3.payloads.NewAuthorPayload;
 import christopherfa.U5_W2_D3.services.AuthorService;
+import org.apache.coyote.BadRequestException;
 import org.springframework.http.HttpStatus;
+import org.springframework.validation.BindingResult;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -26,7 +29,10 @@ public class AuthorsController {
     // POST
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Author createAuthor(@RequestBody NewAuthorPayload body) {
+    public Author createAuthor(@RequestBody @Validated NewAuthorPayload body, BindingResult validation) throws BadRequestException {
+        if(validation.hasErrors()) {
+            throw new BadRequestException((Throwable) validation.getAllErrors());
+        }
         return this.authorsService.save(body);
     }
 
